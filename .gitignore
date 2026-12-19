@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.web-access/
+browser-data/
+*.cookie
+cookies.txt
+*.log
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+*.local
