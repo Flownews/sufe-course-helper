@@ -1,6 +1,6 @@
 # EAMS 课表、培养计划与全校任务
 
-`last-verified: 2026-12-18`
+`last-verified: 2026-12-21`
 
 域名：`eams.sufe.edu.cn`。页面为 Struts2/Beangle 风格，部分操作通过表单 POST 或页内 `fetch` 完成。
 
@@ -53,8 +53,15 @@
 
 - 从门户“选课”应用打开。
 - 未开放时通常只显示当前学期、轮次、开放时间、选退课时间和注意事项，没有可选课程列表。
-- 开放后页面结构可能变化；应以当页为准，并遵守本 skill 的只读边界：**不要提交选课/退课**。
+- 开放后“进入选课”会打开 `stdElectCourse!defaultPage.action?electionProfile.id=...`；其中“可选课程”列表按页显示、按类别分组，详见 [selection-interface.md](selection-interface.md)。
+- 页面结构可能变化；应以当页为准，并遵守本 skill 的只读边界：**不要提交选课/退课**。
 - 选课限制（如“必须先完成评教”“不开放重修”“不允许时间冲突/超学分”“英语等级检查”等）是具体学期/页面显示的条件，不要当作永久通用规则。
+
+## 5. 成绩查询与学业完成情况
+
+- 成绩查询：门户“成绩查询” → `/eams/teach/grade/course/person.action`；全部学期需触发“所有学期成绩”（`historyCourseGrade`），结果 URL 形式为 `person!historyCourseGrade.action?projectType=MAJOR`。
+- 学业完成情况：门户“学业规划” → `/tch/studyCheck/courseFinishInfo/planCompletion.jsp`。
+- 这两个页面与培养计划的详细核对方法见 [academic-audit.md](academic-audit.md)。
 
 ## 自动化提示
 
