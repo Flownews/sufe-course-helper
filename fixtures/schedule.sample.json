@@ -1,0 +1,18 @@
+{
+  "_comment": "脱敏示例数据：教师均为示例教师甲/乙/丙/丁/戊/己，时间与容量为示例值，不含任何真实姓名、学号、成绩或登录信息。",
+  "note": "示例课程与示例时间，仅用于演示冲突检查脚本；数字与时间不代表真实课表。",
+  "selected": [
+    { "id": "S1", "name": "广告与社会", "credits": 2, "arrangements": "周一第3-4节{1-16周}" },
+    { "id": "S2", "name": "毛泽东思想概论（示例）", "credits": 2, "arrangements": "周四第5-6节{1-16周}" },
+    { "id": "S3", "name": "体育（示例）", "credits": 1, "arrangements": "周一第12-13节{1-16周}" },
+    { "id": "S4", "name": "专业必修（示例）", "credits": 3, "arrangements": "周三第7-8节{1-12周}" }
+  ],
+  "candidates": [
+    { "id": "C1", "name": "财务会计", "credits": 3, "arrangements": "周三第6-7节{1-12周};周五第8-9节{1-12周}" },
+    { "id": "C2", "name": "中国共产党历史", "credits": 1, "arrangements": "周二第11-12节{1-8周}" },
+    { "id": "C3", "name": "思辨与创新", "credits": 2, "arrangements": "周一第3-4节{1-16周}" },
+    { "id": "C4", "name": "西方美术史", "credits": 2, "arrangements": "周四第3-5节{1-10周}" },
+    { "id": "C5", "name": "心理学与生活", "credits": 2, "arrangements": "周一第11-13节{1-10周}" },
+    { "id": "C6", "name": "诺贝尔文学奖作家作品选读", "credits": 2, "arrangements": "周一第1-2节{1-16周}" }
+  ]
+}

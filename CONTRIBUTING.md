@@ -34,6 +34,23 @@
 - 只读优先；任何可能改变教务数据的操作都不要加入；
 - 评论引用要克制、脱敏，聚焦考核/给分/难度，不放大针对个人的攻击性内容。
 
+## 运行检查
+
+改脚本、fixtures 或解析逻辑后，在本地跑：
+
+```bash
+npm test                 # node --test（自动发现 tests/ 下的测试文件）
+npm run selfcheck        # 环境、脚本入口与 fixtures 自检
+npm run demo:conflicts   # 时间冲突演示
+npm run demo:credits     # 学分缺口演示
+npm run demo:selection   # 选课表格解析/去重演示
+```
+
+零依赖，不需要 `npm install`，只需要 Node.js 20+。
+
+- 新增或修改 `fixtures/` 时必须脱敏：只放示例课程名、虚构教师名和示例学分，不得包含真实姓名、学号、成绩、Cookie 或 Token。
+- 提 PR 前确认 CI 通过（GitHub Actions 会跑 `npm test` 与 `node scripts/selfcheck.mjs`）；本地能复现失败时，先修好再提交。
+
 ## 提交 PR
 
 - 说明改了什么、如何验证；

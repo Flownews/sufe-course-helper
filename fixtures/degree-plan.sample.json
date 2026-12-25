@@ -1,0 +1,16 @@
+{
+  "_comment": "脱敏示例数据：教师均为示例教师甲/乙/丙/丁/戊/己，时间与容量为示例值，不含任何真实姓名、学号、成绩或登录信息。",
+  "program": "示例培养计划（仅用于演示脚本）",
+  "semester": "2026-2027-2",
+  "note": "数字为示例值",
+  "maxCredits": 30,
+  "selectedCredits": 17.5,
+  "modules": [
+    { "id": "gen-limit", "name": "通识限选（七选四）", "required": 8, "earned": 0, "inProgress": 0, "selected": 0 },
+    { "id": "ideology", "name": "思想政治理论", "required": 15, "earned": 12, "inProgress": 0, "selected": 2 },
+    { "id": "gen-elective", "name": "通识选修", "required": 2, "earned": 0, "inProgress": 2, "selected": 0 },
+    { "id": "art", "name": "艺术类", "required": 2, "earned": 0, "inProgress": 0, "selected": 0 },
+    { "id": "major-dir", "name": "专业方向模块", "required": 15, "earned": 0, "inProgress": 0, "selected": 3 },
+    { "id": "major-base", "name": "专业基础", "required": 12.5, "earned": 0, "inProgress": 0, "selected": 0 }
+  ]
+}

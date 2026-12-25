@@ -1,0 +1,18 @@
+{
+  "name": "sufe-course-helper",
+  "version": "0.3.0",
+  "private": true,
+  "description": "上财选课助手（非官方 Agent Skill）：课表/培养计划/选课页解析、学分缺口与时间冲突的确定性脚本。",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "selfcheck": "node scripts/selfcheck.mjs",
+    "demo:conflicts": "node scripts/check-conflicts.mjs fixtures/schedule.sample.json",
+    "demo:credits": "node scripts/audit-credits.mjs fixtures/degree-plan.sample.json --add 3,2,2",
+    "demo:selection": "node scripts/parse-selection.mjs fixtures/selection.sample.tsv --summary"
+  }
+}

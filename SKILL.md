@@ -3,8 +3,8 @@ name: sufe-course-helper
 description: 面向上海财经大学本科生的选课信息助手：查询班级课表、培养计划和全校教学任务，核对本轮可选课程，结合历史成绩与培养计划计算学分缺口，并按时间冲突、给分、考核方式和难度偏好推荐课程。默认只读，不代用户选课。
 license: MIT
 metadata:
-  version: "0.2.0"
-  last-verified: "2026-12-21"
+  version: "0.3.0"
+  last-verified: "2026-12-25"
   unofficial: true
   requires: "web-access"
 ---
@@ -63,6 +63,16 @@ metadata:
 7. 给出简短结论，提醒用户以选课系统和最新通知为准；不提交任何选课操作。
 8. 收尾：关闭自己创建的标签页，保留用户原有页面。
 
+## 可选：确定性脚本（v0.3）
+
+仅当本 skill 目录在本地、且环境有 Node.js >= 20 时使用；把算术交给脚本复核，判断仍由你来做。
+
+- `scripts/check-conflicts.mjs`：复核候选课与当前已选课的时间冲突（周次 + 星期 + 节次，含单双周）。
+- `scripts/audit-credits.mjs`：复核培养计划各模块缺口，以及当前已选 + 新增学分是否超过上限。
+- `scripts/parse-selection.mjs`：解析翻页得到的选课表格文本，去重并按课程类别汇总。
+
+脚本只读本地文本（用户提供或你从页面抄录的内容），不联网、不读取登录态、不点击页面，因此不改变“只读、不代选课”的硬规则；跑脚本前不要为它额外请求页面。环境没有 Node.js 时跳过这一步，并说明结果是手算的。参数与示例见 [docs/scripts.md](docs/scripts.md)。
+
 ## 选课推荐扩展流程（v0.2）
 
 当用户问“我还有哪些学分不够”“按我的偏好推荐”“把各类别能选的课列出来”时，在完成上面的基础流程后执行：
@@ -95,6 +105,7 @@ metadata:
 - [选课推荐工作流](references/recommendation-workflow.md)
 - [上财锐评的结构与引用规范](references/sufe-rating.md)
 - [故障排查](references/troubleshooting.md)
+- [确定性脚本说明](docs/scripts.md)
 - [课程对比模板](templates/course-comparison.md)
 - [选课推荐模板](templates/selection-recommendation.md)
 
